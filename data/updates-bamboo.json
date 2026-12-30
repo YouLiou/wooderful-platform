@@ -3,6 +3,51 @@
     {
       "images": [
         {
+          "src": "images/updates/bamboo-orchestra-1203-1.jpg",
+          "caption": "表演現場",
+          "caption_intl": {
+            "en": "The performance",
+            "ja": "演奏の様子",
+            "de": "Während des Auftritts"
+          }
+        },
+        {
+          "src": "images/updates/bamboo-orchestra-1203-2.jpg",
+          "caption": "陳慶和校長頒發感謝狀",
+          "caption_intl": {
+            "en": "NTUE President Ching-Ho Chen presents a certificate of appreciation",
+            "ja": "陳慶和学長より感謝状を贈呈",
+            "de": "Präsident Ching-Ho Chen überreicht eine Dankesurkunde"
+          }
+        },
+        {
+          "src": "images/updates/bamboo-orchestra-1203-3.jpg",
+          "caption": "羅團長(中)與團員合影",
+          "caption_intl": {
+            "en": "Orchestra director Mr. Lo (center) with the members",
+            "ja": "羅団長（中央）と団員の記念撮影",
+            "de": "Orchesterleiter Lo (Mitte) mit den Mitgliedern"
+          }
+        }
+      ],
+      "sort_date": "2026-12-03",
+      "date_label": "2026年12月",
+      "title_zh": "115年度高教深耕成果展開幕演出—台灣竹樂團",
+      "title_intl": {
+        "en": "Taiwan Bamboo Orchestra Opens the 2026 Higher Education Sprout Project Exhibition",
+        "ja": "2026年度 高等教育深耕計画成果展 オープニング公演―台湾竹楽団",
+        "de": "Taiwan Bamboo Orchestra eröffnet die Ergebnisausstellung 2026 des Higher Education Sprout Project"
+      },
+      "desc_zh": "12月3日，國立臺北教育大學115年度高教深耕成果展隆重開幕。竹育樂計畫特別邀請合作夥伴台灣竹樂團演出，以竹琴、竹笙等竹製樂器，呈現融合傳統工藝、音樂藝術與永續理念的精彩表演。樂團精湛的演奏與默契十足的舞台表現，不僅展現竹材多元的聲音魅力，也呼應竹育STEAM教案結合創客精神、環境教育與美感體驗的核心理念。演出獲得全體嘉賓一致好評與熱烈掌聲，為成果展揭開充滿文化底蘊與創新能量的序幕，也讓竹育成果更動人。",
+      "desc_intl": {
+        "en": "On December 3, National Taipei University of Education (NTUE) opened its 2026 Higher Education Sprout Project Achievement Exhibition. The Bamboo Learning & Joy project invited its partner, the Taiwan Bamboo Orchestra, to perform on bamboo xylophones, the bamboo sheng and other bamboo instruments, bringing together traditional craft, music and sustainability. The polished playing and close ensemble work showed how many voices bamboo can have, and echoed the core ideas of our bamboo STEAM lesson plans: maker spirit, environmental education and aesthetic experience. The performance was warmly applauded by all the guests and gave the exhibition an opening rich in culture and creative energy.",
+        "ja": "12月3日、国立台北教育大学の2026年度（民国115年度）高等教育深耕計画成果展が開幕しました。竹育楽プロジェクトは協力パートナーである台湾竹楽団を招き、竹琴や竹笙などの竹製楽器によって、伝統工芸・音楽芸術・サステナビリティの理念が融合した演奏を披露しました。卓越した演奏と息の合ったステージは、竹という素材がもつ多彩な音の魅力を伝えるとともに、メイカー精神・環境教育・美的体験を結びつける竹育STEAM教案の理念とも響き合うものでした。来賓から高い評価と大きな拍手が寄せられ、文化の深みと創造のエネルギーに満ちた幕開けとなりました。",
+        "de": "Am 3. Dezember eröffnete die National Taipei University of Education (NTUE) ihre Ergebnisausstellung 2026 zum Higher Education Sprout Project. Das Projekt Bamboo Learning & Joy lud dazu seinen Partner, das Taiwan Bamboo Orchestra, ein. Mit Bambus-Xylophonen, der Bambus-Sheng und weiteren Bambusinstrumenten verband das Ensemble traditionelles Handwerk, Musik und Nachhaltigkeit. Das virtuose und fein abgestimmte Spiel zeigte die klangliche Vielfalt des Bambus und griff zugleich die Kernideen unserer Bambus-STEAM-Unterrichtskonzepte auf: Maker-Geist, Umweltbildung und ästhetische Erfahrung. Die Gäste dankten mit großem Beifall für einen Auftakt voller kultureller Tiefe und kreativer Energie."
+      }
+    },
+    {
+      "images": [
+        {
           "src": "images/updates/螢幕擷取畫面-2026-11-12-233717.png",
           "caption": "演講海報與講者",
           "caption_intl": {
