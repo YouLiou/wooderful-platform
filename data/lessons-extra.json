@@ -38,39 +38,6 @@
       "images": []
     },
     {
-      "slug": "bamboo-curtain-xylophone",
-      "type": "images",
-      "sort_date": "2026-10-01",
-      "title_zh": "竹簾琴",
-      "title_en": "Bamboo curtain xylophone",
-      "title_ja": "すだれ竹琴",
-      "title_de": "Bambuvorhang xylophone",
-      "cover_image": "images/updates/螢幕擷取畫面-2026-12-30-144528.png",
-      "page_images": [
-        {
-          "src": "images/updates/竹簾琴-c1.png"
-        }
-      ],
-      "page_images_en": [
-        {
-          "src": "images/updates/竹簾琴-e1.png"
-        }
-      ],
-      "page_images_ja": [
-        {
-          "src": "images/updates/竹簾琴-j1.png"
-        }
-      ],
-      "page_images_de": [
-        {
-          "src": "images/updates/竹簾琴-g1.png"
-        }
-      ],
-      "images": [],
-      "steps": [],
-      "materials": []
-    },
-    {
       "page_images_en": [
         {
           "src": "images/updates/竹風鈴-e.png"
