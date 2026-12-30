@@ -1,3 +1,49 @@
 {
-  "items": []
+  "items": [
+    {
+      "images": [
+        {
+          "src": "images/updates/sakura-awards-2026-1.jpg",
+          "caption": "頒獎典禮大合照",
+          "caption_intl": {
+            "en": "Group photo at the award ceremony",
+            "ja": "授賞式での集合写真",
+            "de": "Gruppenfoto bei der Preisverleihung"
+          }
+        },
+        {
+          "src": "images/updates/sakura-awards-2026-2.jpg",
+          "caption": "於作品展示區合影",
+          "caption_intl": {
+            "en": "In front of the exhibited works",
+            "ja": "作品展示エリアでの記念撮影",
+            "de": "Vor den ausgestellten Arbeiten"
+          }
+        },
+        {
+          "src": "images/updates/sakura-awards-2026-3.jpg",
+          "caption": "廚房電器組作品展示牆",
+          "caption_intl": {
+            "en": "Display wall of the kitchen appliance category",
+            "ja": "キッチン家電部門の作品展示",
+            "de": "Ausstellungswand der Kategorie Küchengeräte"
+          }
+        }
+      ],
+      "sort_date": "2026-12-17",
+      "date_label": "2026年12月",
+      "title_zh": "第14屆 SAKURA AWARDS 整體廚房設計大賽—藝設系榮獲10項殊榮",
+      "title_intl": {
+        "en": "14th SAKURA AWARDS Kitchen Design Competition: Ten Awards for NTUE Students",
+        "ja": "第14回 SAKURA AWARDS システムキッチンデザインコンペ―芸術与造形設計学系が10件受賞",
+        "de": "14. SAKURA AWARDS für Küchendesign: Zehn Auszeichnungen für Studierende der NTUE"
+      },
+      "desc_zh": "國立臺北教育大學藝術與造形設計學系參加「2026第14屆SAKURA AWARDS整體廚房設計大賽」，榮獲銀獎1件、佳作3件、創意獎1件及潛力獎5件，共10項殊榮，總獎金4萬5千元。其中，邱意淳同學以《寵物友善智慧淨水中島》勇奪銀獎，獲3萬元獎金。本次獲獎作品由張文德、吳俊延及李鍇朮老師指導，其中9件來自大二學生，充分展現學生的創意思維與科技整合能力，彰顯國北教大設計人才培育及產學接軌的卓越成果。獲獎作品（廚房電器組）：銀獎《寵物友善智慧淨水中島》；佳作《KISSA》、《流光曲境》、《Solo AI智慧單人極簡烹洗收納一體機》；創意獎《AERO-LUMINA 天花板懸吊式智慧氣候光環》；潛力獎《雲朵互動投影抽油煙機》、《白守BAISHOU》、《日息·SUNFLOW》、《PUREFLOW淨流》、《FlowBlend》。",
+      "desc_intl": {
+        "en": "Students of the Department of Arts and Design at National Taipei University of Education (NTUE) won ten awards at the 2026 SAKURA AWARDS, the 14th edition of the kitchen design competition: one Silver Award, three Honorable Mentions, one Creativity Award and five Potential Awards, with total prize money of NT$45,000. Yi-Chun Chiu received the Silver Award and NT$30,000 for a pet-friendly smart water-purifying kitchen island. The winning works were supervised by Wen-Te Chang, Chun-Yen Wu and Kai-Chu Li. Nine of the ten were made by second-year students, showing their creative thinking and ability to integrate technology, as well as the strength of NTUE in training designers and linking education with industry. All ten works were entered in the kitchen appliance category.",
+        "ja": "国立台北教育大学 芸術与造形設計学系の学生が「2026年 第14回 SAKURA AWARDS システムキッチンデザインコンペ」に出品し、銀賞1件、佳作3件、創意賞1件、ポテンシャル賞5件の計10件を受賞しました。賞金総額は4万5千台湾ドルです。なかでも邱意淳さんは、ペットにやさしいスマート浄水アイランドキッチンの作品で銀賞と賞金3万台湾ドルを獲得しました。受賞作品は張文德、吳俊延、李鍇朮の各教員が指導し、うち9件は学部2年生によるものです。学生の創造的な発想と技術統合力が発揮され、本学のデザイン人材育成と産学連携の成果を示す結果となりました。受賞作品はすべてキッチン家電部門への出品です。",
+        "de": "Studierende des Instituts für Kunst und Design der National Taipei University of Education (NTUE) gewannen bei den SAKURA AWARDS 2026, der 14. Ausgabe des Wettbewerbs für Küchendesign, zehn Auszeichnungen: einmal Silber, drei lobende Erwähnungen, einen Kreativpreis und fünf Potenzialpreise. Das Preisgeld betrug insgesamt 45.000 NT$. Yi-Chun Chiu erhielt Silber und 30.000 NT$ für eine haustierfreundliche smarte Kücheninsel mit Wasserreinigung. Betreut wurden die Arbeiten von Wen-Te Chang, Chun-Yen Wu und Kai-Chu Li. Neun der zehn Arbeiten stammen von Studierenden im zweiten Studienjahr. Sie zeigen kreatives Denken und technisches Können und unterstreichen die Stärke der NTUE in der Designausbildung und in der Verbindung von Hochschule und Industrie. Alle zehn Arbeiten wurden in der Kategorie Küchengeräte eingereicht."
+      }
+    }
+  ]
 }
