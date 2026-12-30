@@ -183,9 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
       function setText(id, zh, en, ja, de) {
         const el = document.getElementById(id);
         el.textContent = zh || '';
-        el.setAttribute('data-en', en || zh || '');
-        el.setAttribute('data-ja', ja || zh || '');
-        el.setAttribute('data-de', de || zh || '');
+        el.setAttribute('data-en', wdText(en || zh));
+        el.setAttribute('data-ja', wdText(ja || zh));
+        el.setAttribute('data-de', wdText(de || zh));
       }
 
       document.getElementById('page-title').textContent = (lesson.title_zh || '') + ' - 木育玩具設計';

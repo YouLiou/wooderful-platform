@@ -27,10 +27,11 @@ concurrency:
 jobs:
   rebuild-index:
     runs-on: ubuntu-latest
-    # 保護措施：如果這個 commit 本身就是這個 workflow 自動產生的
-    # （commit message 會帶 [skip ci]），GitHub 本來就不會觸發這個
-    # workflow，這裡多一層判斷只是雙重保險。
-    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    # 保護措施：如果這個 commit 本身就是這個 workflow 自動產生的，就不要再跑一次。
+    # （GitHub 本來就不會用 GITHUB_TOKEN 推的 commit 再觸發 workflow，這裡是雙重保險。）
+    # 注意：自動 commit 的訊息「不可以」加上 skip-ci 之類的標記，Cloudflare Pages 看到
+    # 會跳過部署，網站上的教案列表就不會更新（2026-12-30 老師測試時發現的問題）。
+    if: ${{ !contains(github.event.head_commit.message, '自動重新整理教案索引') }}
     permissions:
       contents: write
     steps:
@@ -57,5 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/lessons-extra.json
-          git commit -m "chore: 自動重新整理教案索引 [skip ci]"
+          git commit -m "chore: 自動重新整理教案索引"
+          # 剛好有別的內容同時發布時，先接上最新版本再推
+          git pull --rebase origin main
           git push

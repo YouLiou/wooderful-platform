@@ -1,3 +1,11 @@
+// 後台輸入的文字放進網頁前，先把 " < > & 這些特殊符號轉換好，
+// 不然標題或內容出現半形雙引號時，外文版文字會從那裡被切斷。
+// wdText：放在標籤之間的文字。wdAttr：放在 data-en／data-ja／data-de 屬性裡的翻譯
+// （切換語言時會再被當成 HTML 解讀一次，所以要轉換兩次）。
+window.wdText = (t) => String(t == null ? '' : t)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+window.wdAttr = (t) => window.wdText(window.wdText(t));
+
 // 告訴瀏覽器不要自動翻譯這個頁面：網站已經有自己的中/英/日/德語言切換器，
 // 如果瀏覽器（例如 Chrome 的「翻譯這個網頁」功能）自己動手翻譯 DOM 內容，
 // 會跟這裡的語言切換器互相打架，導致快取到錯誤、機翻走味的文字。
@@ -226,14 +234,14 @@ async function refreshLessonsDropdown() {
   if (desktopList) {
     desktopList.querySelectorAll('li.lessons-dyn-item').forEach((li) => li.remove());
     const viewAllLi = document.getElementById('lessonsDropdownViewAll');
-    const html = top5.map((it) => `<li class="lessons-dyn-item"><a href="${it.href}" class="block px-5 py-3 text-body font-bold hover:bg-forest-100 hover:text-forest-700" data-en="${it.en}" data-ja="${it.ja}" data-de="${it.de}">${it.zh}</a></li>`).join('');
+    const html = top5.map((it) => `<li class="lessons-dyn-item"><a href="${it.href}" class="block px-5 py-3 text-body font-bold hover:bg-forest-100 hover:text-forest-700" data-en="${wdAttr(it.en)}" data-ja="${wdAttr(it.ja)}" data-de="${wdAttr(it.de)}">${wdText(it.zh)}</a></li>`).join('');
     if (viewAllLi) viewAllLi.insertAdjacentHTML('beforebegin', html);
   }
 
   if (mobileList) {
     mobileList.querySelectorAll('li.lessons-dyn-item').forEach((li) => li.remove());
     const viewAllLiMobile = document.getElementById('mobileLessonsViewAllLi');
-    const htmlMobile = top5.map((it) => `<li class="lessons-dyn-item"><a href="${it.href}" class="block py-1" data-en="${it.en}" data-ja="${it.ja}" data-de="${it.de}">${it.zh}</a></li>`).join('');
+    const htmlMobile = top5.map((it) => `<li class="lessons-dyn-item"><a href="${it.href}" class="block py-1" data-en="${wdAttr(it.en)}" data-ja="${wdAttr(it.ja)}" data-de="${wdAttr(it.de)}">${wdText(it.zh)}</a></li>`).join('');
     if (viewAllLiMobile) viewAllLiMobile.insertAdjacentHTML('beforebegin', htmlMobile);
   }
 

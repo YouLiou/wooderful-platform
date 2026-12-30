@@ -39,12 +39,12 @@ logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 media_folder: "images/updates"
 public_folder: "images/updates"
 
-# 開啟「草稿」流程：改選項、加/刪圖片、動任何欄位後，先按「Save」存成草稿（不會上線），
-# 確認沒問題後再自己按「Publish」才會真正發布到正式網站。這樣萬一存草稿後不小心按到
-# 上一頁或整個關掉重開，之前存過的草稿還在，不用整份重填。
-# 這是全站設定，最新動態／計畫主持人／分享教案三個分頁都會一起套用這個「先存草稿、
-# 再手動發布」的流程，不是只有分享教案而已。
-publish_mode: editorial_workflow
+# 發布流程：填完後按「發布 → 立即發布」就直接上線，沒有草稿這一關。
+# （2026-12-30 老師測試後覺得「儲存 → 改狀態 → 發布」步驟太多，改成這樣。）
+# 寫到一半離開時，同一台電腦的同一個瀏覽器會自動備份，下次打開會詢問要不要還原。
+# 想恢復草稿流程的話，把 simple 改回 editorial_workflow 即可。
+# 這是全站設定，最新動態／計畫主持人／分享教案都一起套用。
+publish_mode: simple
 
 # 後台介面語言：繁體中文（按鈕、提示訊息都會變成中文）
 locale: "zh_Hant"
@@ -57,7 +57,7 @@ collections:
       - name: "updates_intl"
         label: "國際交流"
         file: "data/updates-intl.json"
-        description: "「最新動態」頁面「國際交流」分類的項目。存檔後重新整理網站頁面就會看到，不需要等待任何建置流程。"
+        description: "「最新動態」頁面「國際交流」分類的項目。按「發布」後等 1～2 分鐘，重新整理網站頁面就會看到。"
         fields:
           - name: "items"
             label: "動態列表"
@@ -80,7 +80,7 @@ collections:
                   - { label: "英文", name: "en", widget: "string", required: false }
                   - { label: "日文", name: "ja", widget: "string", required: false }
                   - { label: "德文", name: "de", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text", required: false }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text", required: false }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -117,7 +117,7 @@ collections:
       - name: "updates_wood"
         label: "木育玩具開發與推廣"
         file: "data/updates-wood.json"
-        description: "「最新動態」頁面「木育玩具開發與推廣」分類的項目。存檔後重新整理網站頁面就會看到，不需要等待任何建置流程。"
+        description: "「最新動態」頁面「木育玩具開發與推廣」分類的項目。按「發布」後等 1～2 分鐘，重新整理網站頁面就會看到。"
         fields:
           - name: "items"
             label: "動態列表"
@@ -140,7 +140,7 @@ collections:
                   - { label: "英文", name: "en", widget: "string", required: false }
                   - { label: "日文", name: "ja", widget: "string", required: false }
                   - { label: "德文", name: "de", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text", required: false }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text", required: false }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -177,7 +177,7 @@ collections:
       - name: "updates_bamboo"
         label: "竹育樂（2026~）"
         file: "data/updates-bamboo.json"
-        description: "「最新動態」頁面「竹育樂（2026~）」分類的項目。存檔後重新整理網站頁面就會看到，不需要等待任何建置流程。"
+        description: "「最新動態」頁面「竹育樂（2026~）」分類的項目。按「發布」後等 1～2 分鐘，重新整理網站頁面就會看到。"
         fields:
           - name: "items"
             label: "動態列表"
@@ -200,7 +200,7 @@ collections:
                   - { label: "英文", name: "en", widget: "string", required: false }
                   - { label: "日文", name: "ja", widget: "string", required: false }
                   - { label: "德文", name: "de", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text", required: false }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text", required: false }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -237,7 +237,7 @@ collections:
       - name: "updates_industry"
         label: "產學合作計畫成果"
         file: "data/updates-industry.json"
-        description: "「最新動態」頁面「產學合作計畫成果」分類的項目。存檔後重新整理網站頁面就會看到，不需要等待任何建置流程。"
+        description: "「最新動態」頁面「產學合作計畫成果」分類的項目。按「發布」後等 1～2 分鐘，重新整理網站頁面就會看到。"
         fields:
           - name: "items"
             label: "動態列表"
@@ -260,7 +260,7 @@ collections:
                   - { label: "英文", name: "en", widget: "string", required: false }
                   - { label: "日文", name: "ja", widget: "string", required: false }
                   - { label: "德文", name: "de", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text", required: false }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text", required: false }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -300,7 +300,7 @@ collections:
       - name: "director_honors"
         label: "② 榮譽"
         file: "data/director-honors.json"
-        description: "「計畫主持人」頁面的「榮譽」區塊，獨立成自己的一份清單，方便單獨新增/修改，不用捲動一整條大表單。存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "「計畫主持人」頁面的「榮譽」區塊，獨立成自己的一份清單，方便單獨新增/修改，不用捲動一整條大表單。按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "items"
             label: "榮譽項目列表"
@@ -316,7 +316,7 @@ collections:
       - name: "director_header"
         label: "① 頁首職稱"
         file: "data/director-header.json"
-        description: "大頭照，以及照片右側的「單位」與「現職」兩行文字。存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "大頭照，以及照片右側的「單位」與「現職」兩行文字。按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - label: "大頭照"
             hint: "建議直式或方形、人像置中、3MB 以內；不上傳的話會維持網站目前的照片不變。"
@@ -335,7 +335,7 @@ collections:
       - name: "director_education"
         label: "③ 主要學歷"
         file: "data/director-education.json"
-        description: "存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "rows"
             label: "學歷列表"
@@ -362,7 +362,7 @@ collections:
       - name: "director_exchange"
         label: "④ 國際交流"
         file: "data/director-exchange.json"
-        description: "存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "items"
             label: "國際交流列表"
@@ -371,7 +371,7 @@ collections:
             summary: "{{fields.period}}"
             fields:
               - { label: "期間", hint: "例如：2024/6–2024/9", name: "period", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text" }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text" }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -387,7 +387,7 @@ collections:
       - name: "director_research_projects"
         label: "⑤ 研究計畫"
         file: "data/director-projects-extra.json"
-        description: "國科會研究計畫 / 產學合作計畫。存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "國科會研究計畫 / 產學合作計畫。按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "items"
             label: "計畫列表"
@@ -419,7 +419,7 @@ collections:
       - name: "director_teaching"
         label: "⑥ 教學暨設計實務經歷"
         file: "data/director-teaching.json"
-        description: "存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "teaching"
             label: "【教學】列表"
@@ -428,7 +428,7 @@ collections:
             summary: "{{fields.period}}"
             fields:
               - { label: "期間", hint: "例如：2021/8–迄今", name: "period", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text" }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text" }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -447,7 +447,7 @@ collections:
             summary: "{{fields.period}}"
             fields:
               - { label: "期間", hint: "例如：1994/8–1997/8", name: "period", widget: "string", required: false }
-              - { label: "內容（中文）", name: "desc_zh", widget: "text" }
+              - { label: "內容（中文）", hint: "可以按 Enter 分段。不支援表格。", name: "desc_zh", widget: "text" }
               - label: "內容（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文內容在上面。"
                 name: "desc_intl"
@@ -463,7 +463,7 @@ collections:
       - name: "director_publications"
         label: "⑦ 研究發表"
         file: "data/director-publications.json"
-        description: "存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "categories"
             label: "類別列表"
@@ -509,7 +509,7 @@ collections:
       - name: "director_thesis"
         label: "⑧ 研究生論文指導"
         file: "data/director-thesis.json"
-        description: "存檔後重新整理「計畫主持人」頁面就會看到。"
+        description: "按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
         fields:
           - name: "rows"
             label: "論文指導列表"
@@ -537,12 +537,13 @@ collections:
     format: "json"
     extension: "json"
     slug: "{{fields.slug}}"
+    slug_collision: "reject" # 網址代稱跟別份教案重複時擋下來，不會兩份教案連到同一頁
     identifier_field: "title_zh"
     summary: "{{title_zh}}"
-    description: "把做好的教案截圖直接上傳即可（通常 1 張就夠），不用逐欄填寫，最快上架。想逐欄填寫簡介／目標／材料／步驟的，請改到左邊「分享教案：完整教案頁」。存檔並按 Publish 後，網站會在背景自動重新整理教案清單（通常 1~2 分鐘內），「分享教案」列表頁才會看到，請稍等一下再重新整理頁面確認。"
+    description: "把做好的教案截圖直接上傳即可（通常 1 張就夠），不用逐欄填寫，最快上架。想逐欄填寫簡介／目標／材料／步驟的，請改到左邊「分享教案：完整教案頁」。按「發布」後約 2～3 分鐘，網站的教案列表才會更新，請稍等一下再重新整理頁面。"
     fields:
       - label: "網址代稱"
-        hint: "英文/數字/連字號，例如 sailboat-race；同一份教案存檔後請勿更改，否則前台網址會跟著變、舊連結會失效。"
+        hint: "英文/數字/連字號，例如 sailboat-race；不能跟其他教案重複。發布後請勿更改，否則網址會跟著變、舊連結會失效。"
         name: "slug"
         widget: "string"
         pattern: ['^[a-z0-9-]+$', "只能用小寫英文字母、數字、連字號（-），不能有空格或中文"]
@@ -629,12 +630,13 @@ collections:
     format: "json"
     extension: "json"
     slug: "{{fields.slug}}"
+    slug_collision: "reject" # 網址代稱跟別份教案重複時擋下來，不會兩份教案連到同一頁
     identifier_field: "title_zh"
     summary: "{{title_zh}}"
-    description: "逐欄填寫簡介、適合年級、課程目標、材料、步驟，前台會排成完整的教案頁面。只想上傳教案截圖的，請改到左邊「分享教案：PNG 圖片頁」。存檔並按 Publish 後，網站會在背景自動重新整理教案清單（通常 1~2 分鐘內），「分享教案」列表頁才會看到，請稍等一下再重新整理頁面確認。"
+    description: "逐欄填寫簡介、適合年級、課程目標、材料、步驟，前台會排成完整的教案頁面。只想上傳教案截圖的，請改到左邊「分享教案：PNG 圖片頁」。按「發布」後約 2～3 分鐘，網站的教案列表才會更新，請稍等一下再重新整理頁面。"
     fields:
       - label: "網址代稱"
-        hint: "英文/數字/連字號，例如 sailboat-race；同一份教案存檔後請勿更改，否則前台網址會跟著變、舊連結會失效。"
+        hint: "英文/數字/連字號，例如 sailboat-race；不能跟其他教案重複。發布後請勿更改，否則網址會跟著變、舊連結會失效。"
         name: "slug"
         widget: "string"
         pattern: ['^[a-z0-9-]+$', "只能用小寫英文字母、數字、連字號（-），不能有空格或中文"]
@@ -688,13 +690,13 @@ collections:
           - { label: "日文", name: "ja", widget: "text", required: false }
           - { label: "德文", name: "de", widget: "text", required: false }
       - label: "材料清單"
-        hint: "每行一項，例如「木頭方塊 ×2」。"
+        hint: "每一項之間用半形逗號 , 隔開，例如：木頭方塊 ×2,竹片,麻繩"
         name: "materials"
         widget: "list"
         required: false
         default: []
       - label: "製作步驟"
-        hint: "每行一個步驟。"
+        hint: "每一步之間用半形逗號 , 隔開，例如：裁切竹片,打磨,組裝。步驟內文請改用全形逗號「，」。"
         name: "steps"
         widget: "list"
         required: false

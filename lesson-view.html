@@ -148,9 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
       function setText(id, zh, en, ja, de) {
         const el = document.getElementById(id);
         el.textContent = zh || '';
-        if (en) el.setAttribute('data-en', en); else el.setAttribute('data-en', zh || '');
-        if (ja) el.setAttribute('data-ja', ja); else el.setAttribute('data-ja', zh || '');
-        if (de) el.setAttribute('data-de', de); else el.setAttribute('data-de', zh || '');
+        el.style.whiteSpace = 'pre-line'; // 後台按 Enter 分段時，網頁也照樣分段
+        el.setAttribute('data-en', wdText(en || zh));
+        el.setAttribute('data-ja', wdText(ja || zh));
+        el.setAttribute('data-de', wdText(de || zh));
       }
 
       document.getElementById('page-title').textContent = (lesson.title_zh || '') + ' - 木育玩具設計';
@@ -187,8 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const cell = document.createElement('div');
           cell.className = 'bg-white border border-stone-200 rounded-sm p-2 shadow-sm';
           cell.innerHTML = `
-            <img src="${img.src}" alt="" class="w-full h-32 object-cover rounded-sm">
-            ${img.caption ? `<div class="text-caption text-stone-400 mt-1.5 text-center">${img.caption}</div>` : ''}
+            <img src="${wdText(img.src)}" alt="" class="w-full h-32 object-cover rounded-sm">
+            ${img.caption ? `<div class="text-caption text-stone-400 mt-1.5 text-center">${wdText(img.caption)}</div>` : ''}
           `;
           galleryEl.appendChild(cell);
         });

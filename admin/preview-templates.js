@@ -127,7 +127,7 @@ function renderUpdateCards(items, categoryLabel, getAsset) {
         descZh
           ? h(
               'p',
-              { style: { fontSize: '15px', color: '#5c5449', lineHeight: 1.7, margin: '0 0 12px 0' } },
+              { style: { fontSize: '15px', color: '#5c5449', lineHeight: 1.7, whiteSpace: 'pre-line', margin: '0 0 12px 0' } },
               descZh
             )
           : null,
