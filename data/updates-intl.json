@@ -1,3 +1,40 @@
 {
-  "items": []
+  "items": [
+    {
+      "images": [
+        {
+          "src": "images/updates/sherbrooke-2026-1.jpg",
+          "caption": "Lalonde 教授(右1)與本校劉遠禎副校長(右2)、與本校同仁討論會後合影",
+          "caption_intl": {
+            "en": "Professor Lalonde (first from right), NTUE Vice President Yuan-Chen Liu (second from right) and colleagues after the discussion",
+            "ja": "意見交換後の記念撮影。Lalonde 教授（右1）、本学の劉遠禎副学長（右2）と教職員",
+            "de": "Prof. Lalonde (1. v. r.), NTUE-Vizepräsident Yuan-Chen Liu (2. v. r.) und Kollegen nach dem Gespräch"
+          }
+        },
+        {
+          "src": "images/updates/sherbrooke-2026-2.jpg",
+          "caption": "Lalonde 教授(中)參觀本校並與同仁合影",
+          "caption_intl": {
+            "en": "Professor Lalonde (center) with NTUE colleagues during the campus visit",
+            "ja": "キャンパス見学での記念撮影。中央が Lalonde 教授",
+            "de": "Prof. Lalonde (Mitte) mit Mitarbeitenden der NTUE beim Campusrundgang"
+          }
+        }
+      ],
+      "sort_date": "2026-11-11",
+      "date_label": "2026年11月",
+      "title_zh": "國北教大與加拿大舍布魯克大學學術交流　共探AI高等教育新契機",
+      "title_intl": {
+        "en": "Academic Exchange with Université de Sherbrooke, Canada: Exploring AI in Higher Education",
+        "ja": "カナダ・シャーブルック大学との学術交流―AIと高等教育の新たな可能性を探る",
+        "de": "Akademischer Austausch mit der Université de Sherbrooke, Kanada: KI in der Hochschulbildung"
+      },
+      "desc_zh": "國立臺北教育大學於2026年11月11日接待加拿大舍布魯克大學（Université de Sherbrooke）創業學教授 Jean-François Lalonde 蒞校參訪，由教學發展中心張文德教授及校內師長進行學術交流與研究訪談。此次交流以「人工智慧對大學價值主張與營運模式之影響」為主題，聚焦智慧型教學輔導系統（Intelligent Tutoring Systems）、AI融入教學實務，以及人工智慧對大學發展策略、資源配置與校務治理的影響。雙方針對AI輔助教學、教師專業發展、學生學習成效及高等教育數位轉型所面臨的機會與挑戰交換意見，並分享國北教大推動數位學習與教學創新的實務經驗。此次交流不僅促進臺加高等教育發展經驗的相互理解，也為未來國際學術研究與教育科技合作奠定良好基礎，展現國北教大積極接軌國際、推動智慧教育與教學創新的努力。",
+      "desc_intl": {
+        "en": "On November 11, 2026, National Taipei University of Education (NTUE) welcomed Jean-François Lalonde, Professor of Entrepreneurship at Université de Sherbrooke, Canada. Professor Wen-Te Chang of the Center for Teaching and Learning Development and other NTUE faculty met with him for an academic exchange and research interviews. The theme was the impact of artificial intelligence on the value proposition and operating model of universities, with a focus on intelligent tutoring systems, AI in teaching practice, and the effect of AI on university strategy, resource allocation and governance. Both sides exchanged views on the opportunities and challenges of AI-assisted teaching, faculty development, student learning outcomes and digital transformation, and NTUE shared its experience in digital learning and teaching innovation. The visit deepened mutual understanding of higher education in Taiwan and Canada and laid a good foundation for future research and educational technology partnerships.",
+        "ja": "国立台北教育大学は2026年11月11日、カナダのシャーブルック大学（Université de Sherbrooke）でアントレプレナーシップを専門とする Jean-François Lalonde 教授を迎え、教学発展センターの張文德教授と学内の教員が学術交流と研究インタビューを行いました。テーマは「人工知能が大学の価値提案と運営モデルに与える影響」で、知的学習支援システム（Intelligent Tutoring Systems）、授業実践へのAI導入、そしてAIが大学の発展戦略・資源配分・ガバナンスに及ぼす影響が中心となりました。AIを活用した授業、教員の専門能力開発、学生の学習成果、高等教育のデジタル化における機会と課題について意見を交わし、本学のデジタル学習と教育イノベーションの実践経験も紹介しました。今回の交流は台湾とカナダの高等教育への相互理解を深め、今後の国際共同研究や教育テクノロジー分野での協力に向けた良い基盤となりました。",
+        "de": "Am 11. November 2026 empfing die National Taipei University of Education (NTUE) Jean-François Lalonde, Professor für Entrepreneurship an der Université de Sherbrooke in Kanada. Professor Wen-Te Chang vom Zentrum für Lehrentwicklung und weitere Lehrende der NTUE führten mit ihm einen fachlichen Austausch und Forschungsinterviews. Thema war der Einfluss künstlicher Intelligenz auf Wertversprechen und Betriebsmodell von Universitäten. Im Mittelpunkt standen intelligente Tutorensysteme, KI in der Unterrichtspraxis sowie die Folgen für Strategie, Ressourcenverteilung und Hochschulsteuerung. Beide Seiten sprachen über Chancen und Herausforderungen von KI-gestützter Lehre, Weiterbildung der Lehrenden, Lernerfolg und digitalem Wandel; die NTUE stellte zudem ihre Erfahrungen mit digitalem Lernen und innovativer Lehre vor. Der Besuch vertiefte das gegenseitige Verständnis der Hochschulbildung in Taiwan und Kanada und schuf eine gute Grundlage für künftige gemeinsame Forschung und Zusammenarbeit in der Bildungstechnologie."
+      }
+    }
+  ]
 }
