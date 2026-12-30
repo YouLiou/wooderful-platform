@@ -441,9 +441,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${esc(item.year_roc)}</td>
-          <td data-en="${esc(item.field_en || item.field_zh)}" data-ja="${esc(item.field_ja || item.field_zh)}" data-de="${esc(item.field_de || item.field_zh)}">${esc(item.field_zh)}</td>
-          <td data-en="${esc(item.title_en || item.title_zh)}" data-ja="${esc(item.title_ja || item.title_zh)}" data-de="${esc(item.title_de || item.title_zh)}">${esc(item.title_zh)}</td>
-          <td data-en="${esc(item.duration_en || item.duration_zh)}" data-ja="${esc(item.duration_ja || item.duration_zh)}" data-de="${esc(item.duration_de || item.duration_zh)}">${esc(item.duration_zh)}</td>
+          <td data-en="${wdAttr(item.field_en || item.field_zh)}" data-ja="${wdAttr(item.field_ja || item.field_zh)}" data-de="${wdAttr(item.field_de || item.field_zh)}">${esc(item.field_zh)}</td>
+          <td data-en="${wdAttr(item.title_en || item.title_zh)}" data-ja="${wdAttr(item.title_ja || item.title_zh)}" data-de="${wdAttr(item.title_de || item.title_zh)}">${esc(item.title_zh)}</td>
+          <td data-en="${wdAttr(item.duration_en || item.duration_zh)}" data-ja="${wdAttr(item.duration_ja || item.duration_zh)}" data-de="${wdAttr(item.duration_de || item.duration_zh)}">${esc(item.duration_zh)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const en = enLines[i] || zhLine;
           const ja = jaLines[i] || zhLine;
           const de = deLines[i] || zhLine;
-          return `<li data-en="${esc(en)}" data-ja="${esc(ja)}" data-de="${esc(de)}">${esc(zhLine)}</li>`;
+          return `<li data-en="${wdAttr(en)}" data-ja="${wdAttr(ja)}" data-de="${wdAttr(de)}">${esc(zhLine)}</li>`;
         }).join('');
       }
     }
@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (honors && Array.isArray(honors.items) && honors.items.length > 0) {
       const list = document.getElementById('honors-list');
       if (list) {
-        list.innerHTML = honors.items.map((it) => `<li data-en="${esc(it.text_en || it.text_zh)}" data-ja="${esc(it.text_ja || it.text_zh)}" data-de="${esc(it.text_de || it.text_zh)}">${esc(it.text_zh)}</li>`).join('');
+        list.innerHTML = honors.items.map((it) => `<li data-en="${wdAttr(it.text_en || it.text_zh)}" data-ja="${wdAttr(it.text_ja || it.text_zh)}" data-de="${wdAttr(it.text_de || it.text_zh)}">${esc(it.text_zh)}</li>`).join('');
       }
     }
 
@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (body) {
         body.innerHTML = education.rows.map((row) => {
           const lines = Array.isArray(row.lines) ? row.lines : [];
-          const html = lines.map((l) => `<span data-en="${esc(l.en || l.zh)}" data-ja="${esc(l.ja || l.zh)}" data-de="${esc(l.de || l.zh)}">${esc(l.zh)}</span>`).join('<br>');
+          const html = lines.map((l) => `<span data-en="${wdAttr(l.en || l.zh)}" data-ja="${wdAttr(l.ja || l.zh)}" data-de="${wdAttr(l.de || l.zh)}">${esc(l.zh)}</span>`).join('<br>');
           return `<tr><th>${esc(row.period)}</th><td>${html}</td></tr>`;
         }).join('');
       }
@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (exchange && Array.isArray(exchange.items) && exchange.items.length > 0) {
       const body = document.getElementById('exchange-rows');
       if (body) {
-        body.innerHTML = exchange.items.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${esc(it.desc_en || it.desc_zh)}" data-ja="${esc(it.desc_ja || it.desc_zh)}" data-de="${esc(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
+        body.innerHTML = exchange.items.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${wdAttr(it.desc_en || it.desc_zh)}" data-ja="${wdAttr(it.desc_ja || it.desc_zh)}" data-de="${wdAttr(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
       }
     }
 
@@ -524,11 +524,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (teaching) {
       const teachBody = document.getElementById('teaching-rows-teaching');
       if (teachBody && Array.isArray(teaching.teaching) && teaching.teaching.length > 0) {
-        teachBody.innerHTML = teaching.teaching.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${esc(it.desc_en || it.desc_zh)}" data-ja="${esc(it.desc_ja || it.desc_zh)}" data-de="${esc(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
+        teachBody.innerHTML = teaching.teaching.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${wdAttr(it.desc_en || it.desc_zh)}" data-ja="${wdAttr(it.desc_ja || it.desc_zh)}" data-de="${wdAttr(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
       }
       const designBody = document.getElementById('teaching-rows-design');
       if (designBody && Array.isArray(teaching.design) && teaching.design.length > 0) {
-        designBody.innerHTML = teaching.design.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${esc(it.desc_en || it.desc_zh)}" data-ja="${esc(it.desc_ja || it.desc_zh)}" data-de="${esc(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
+        designBody.innerHTML = teaching.design.map((it) => `<tr><th>${esc(it.period)}</th><td data-en="${wdAttr(it.desc_en || it.desc_zh)}" data-ja="${wdAttr(it.desc_ja || it.desc_zh)}" data-de="${wdAttr(it.desc_de || it.desc_zh)}">${esc(it.desc_zh)}</td></tr>`).join('');
       }
     }
 
@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const en = (it && typeof it === 'object' && it.text_en) ? it.text_en : text;
             const ja = (it && typeof it === 'object' && it.text_ja) ? it.text_ja : text;
             const de = (it && typeof it === 'object' && it.text_de) ? it.text_de : text;
-            return `<div class="pub-item" data-en="${esc(en)}" data-ja="${esc(ja)}" data-de="${esc(de)}">${esc(text)}</div>`;
+            return `<div class="pub-item" data-en="${wdAttr(en)}" data-ja="${wdAttr(ja)}" data-de="${wdAttr(de)}">${esc(text)}</div>`;
           }
           const url = (it && typeof it === 'object' && it.url) ? String(it.url).trim() : '';
           if (url) {
@@ -561,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return `
           <details class="acc bg-white border border-stone-200/60 rounded-md">
             <summary class="flex items-center justify-between px-6 py-4">
-              <span class="font-serif font-bold text-wood-800 text-sub" data-en="${esc(cat.title_en || cat.title_zh)}" data-ja="${esc(cat.title_ja || cat.title_zh)}" data-de="${esc(cat.title_de || cat.title_zh)}">${esc(cat.title_zh)}</span>
+              <span class="font-serif font-bold text-wood-800 text-sub" data-en="${wdAttr(cat.title_en || cat.title_zh)}" data-ja="${wdAttr(cat.title_ja || cat.title_zh)}" data-de="${wdAttr(cat.title_de || cat.title_zh)}">${esc(cat.title_zh)}</span>
               <i class="fa-solid fa-chevron-down text-stone-400 acc-chevron transition-transform"></i>
             </summary>
             <div class="pub-list px-6 pb-6 border-t border-stone-100 pt-4">
@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (thesis && Array.isArray(thesis.rows) && thesis.rows.length > 0) {
       const body = document.getElementById('thesis-rows');
       if (body) {
-        body.innerHTML = thesis.rows.map((row) => `<tr><td data-en="${esc(row.title_en || row.title_zh)}" data-ja="${esc(row.title_ja || row.title_zh)}" data-de="${esc(row.title_de || row.title_zh)}">${esc(row.title_zh)}</td><td data-en="${esc(row.student_en || row.student_zh)}" data-ja="${esc(row.student_ja || row.student_zh)}" data-de="${esc(row.student_de || row.student_zh)}">${esc(row.student_zh)}</td><td>${esc(row.year)}</td></tr>`).join('');
+        body.innerHTML = thesis.rows.map((row) => `<tr><td data-en="${wdAttr(row.title_en || row.title_zh)}" data-ja="${wdAttr(row.title_ja || row.title_zh)}" data-de="${wdAttr(row.title_de || row.title_zh)}">${esc(row.title_zh)}</td><td data-en="${wdAttr(row.student_en || row.student_zh)}" data-ja="${wdAttr(row.student_ja || row.student_zh)}" data-de="${wdAttr(row.student_de || row.student_zh)}">${esc(row.student_zh)}</td><td>${esc(row.year)}</td></tr>`).join('');
       }
     }
 
