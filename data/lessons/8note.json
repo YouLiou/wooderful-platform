@@ -1,0 +1,37 @@
+{
+  "slug": "8note",
+  "type": "images",
+  "sort_date": "2026-12-30",
+  "title_zh": "8音竹片琴",
+  "title_en": "8-Note Bamboo Xylophone",
+  "title_ja": "はちおん たけもっきん",
+  "title_de": "Bambus-Xylophon mit 8 Tönen",
+  "cover_image": "images/updates/螢幕擷取畫面-2026-12-30-142519.png",
+  "summary": {
+    "zh": "AI輔助調音教案",
+    "en": "AI-Assisted Tuning Lesson Plan",
+    "ja": "AIしえん ちょうりつ きょうあん",
+    "de": "KI-gestützter Unterrichtsplan zum Stimmen"
+  },
+  "page_images": [
+    {
+      "src": "images/updates/s__66879490.jpg"
+    }
+  ],
+  "page_images_en": [
+    {
+      "src": "images/updates/英文版海報.webp"
+    }
+  ],
+  "page_images_ja": [
+    {
+      "src": "images/updates/日文版海報.webp"
+    }
+  ],
+  "page_images_de": [
+    {
+      "src": "images/updates/德文版海報.webp"
+    }
+  ],
+  "images": []
+}
