@@ -76,7 +76,8 @@ function renderUpdateCards(items, categoryLabel, getAsset) {
     }
 
     var cards = items.toArray().map(function (item, i) {
-      var dateLabel = item.get('date_label') || '';
+      var ym = /^(\d{4})-(\d{2})/.exec(item.get('sort_date') || '');
+      var dateLabel = item.get('date_label') || (ym ? ym[1] + '年' + Number(ym[2]) + '月' : ''); // 沒填時跟網站一樣自動顯示年月
       var titleZh = item.get('title_zh') || '（尚未填寫標題）';
       var descZh = item.get('desc_zh') || '';
       var images = item.get('images'); // 圖片清單（新格式，每張可加說明）

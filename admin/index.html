@@ -208,21 +208,26 @@
     #nc-root [class*="-ControlContainer "] [class*="-ControlContainer "] { margin-top: 14px !important; }
     #nc-root [class*="-ControlContainer "] [class*="-ControlContainer "] [class*="FieldLabel"] { font-size: 13.5px !important; color: #5c4a3c !important; }
 
+    /* 用不到的「點擊來進行預覽」不顯示；右上角網址改成看得懂的「打開網站」 */
+    #nc-root [class*="PreviewButtonContainer"] { display: none !important; }
+    #nc-root a[href="https://wooderful-platform.pages.dev"] { font-size: 0 !important; }
+    #nc-root a[href="https://wooderful-platform.pages.dev"]::after { content: "打開網站 ↗"; font-size: 14px; font-weight: 500; }
+
     /* 小節標題 */
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:is(
-      :has(> [class*="ControlTopbar"] > label[for^="slug-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
+      :has(> [class*="ControlTopbar"] > label[for^="title_zh-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="page_images-field"]), :has(> [class*="ControlTopbar"] > label[for^="images-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="grade-field"]), :has(> [class*="ControlTopbar"] > label[for^="objectives-field"])
     ) { margin-top: 58px !important; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:is(
-      :has(> [class*="ControlTopbar"] > label[for^="slug-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
+      :has(> [class*="ControlTopbar"] > label[for^="title_zh-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="page_images-field"]), :has(> [class*="ControlTopbar"] > label[for^="images-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="grade-field"]), :has(> [class*="ControlTopbar"] > label[for^="objectives-field"])
     )::before {
       position: absolute; top: -34px; left: 2px; font-family: "Noto Serif TC", serif !important;
       font-size: 16px; font-weight: 700; color: #2D4920; letter-spacing: .06em;
     }
-    #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="slug-field"])::before        { content: "① 基本資料"; }
+    #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="title_zh-field"])::before        { content: "① 基本資料"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="cover_image-field"])::before { content: "② 封面與簡介"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="page_images-field"])::before { content: "③ 教案截圖（四種語言）"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="grade-field"])::before       { content: "③ 教學資訊"; }
@@ -287,6 +292,8 @@
   <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
   <!-- 自訂預覽樣式：讓右側即時預覽長得接近網站實際卡片樣式 -->
   <script src="preview-templates.js"></script>
+  <!-- 後台小幫手：按鈕改成白話中文、拖拉與多選照片、自動縮圖、iPhone 照片轉檔 -->
+  <script src="backend-helpers.js"></script>
   <script>
     (function () {
       function hideSplash() {
