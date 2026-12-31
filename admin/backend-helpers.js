@@ -2,6 +2,7 @@
  * 後台小幫手（2026-12-31，依 Decap CMS 3.20.0 製作）
  *   1. 按鈕與訊息改成白話中文
  *   2. 照片：可以從檔案總管拖進來、一次選很多張；自動縮小、轉成 JPG、取檔名；支援 iPhone 的 HEIC
+ *   3. 清單：點標題就打開、刪除前先問、忘了填必填欄位時直接帶到那一格
  * 這個檔案靠畫面上的按鈕文字運作，升級 Decap CMS 版本或改按鈕文字時，要一起檢查上傳照片是否正常。
  * 萬一出問題：刪掉 admin/index.html 裡載入本檔的那一行，後台就會恢復原本的上傳方式。
  */
@@ -30,7 +31,7 @@
       'mediaLibrary.mediaLibraryModal.upload': '從電腦上傳', 'mediaLibrary.mediaLibraryModal.chooseSelected': '使用這張照片', 'mediaLibrary.mediaLibraryModal.deleteSelected': '從網站永久刪除',
       'mediaLibrary.mediaLibrary.onDelete': '這會把照片從整個網站永久刪除，用到它的頁面會破圖。\n\n只是想從文章拿掉照片，請按「取消」，回到表單按「拿掉這張」。\n\n確定要永久刪除嗎？',
       'mediaLibrary.mediaLibraryCard.copy': '複製', 'mediaLibrary.mediaLibraryCard.copyName': '複製檔名', 'mediaLibrary.mediaLibraryCard.copyUrl': '複製網址', 'mediaLibrary.mediaLibraryCard.copyPath': '複製路徑', 'mediaLibrary.mediaLibraryCard.copied': '已複製', 'mediaLibrary.mediaLibraryModal.close': '關閉', 'mediaLibrary.mediaLibraryModal.loading': '照片載入中…', 'mediaLibrary.mediaLibraryModal.noAssetsFound': '目前沒有照片', 'mediaLibrary.mediaLibraryModal.noImagesFound': '目前沒有照片', 'collection.collectionTop.newButton': '＋ 新增%{collectionLabel}',
-      'ui.toast.entrySaved': '已發布！約 1～2 分鐘後，重新整理網站就會看到。', 'ui.toast.missingRequiredField': '還有必填的欄位沒填，所以還沒發布。請看紅字的地方。',
+      'ui.toast.entrySaved': '已發布！約 1～2 分鐘後，重新整理網站就會看到。', 'ui.toast.missingRequiredField': '還有必填的欄位沒填，所以還沒發布。已經幫您移到紅字的地方。',
       'ui.toast.onFailToPersist': '沒有發布成功：%{details}', 'editor.editorInterface.togglePreview': '開關預覽', 'editor.editorInterface.toggleScrollSync': '預覽跟著捲動'
     };
     Object.keys(T).forEach(function (k) { put(k, T[k]); });
@@ -135,4 +136,60 @@
     else if (z.kind === 'library') each(fs, async function (f) { await intoLibrary(await prepare(f, 2000)); });
     else each(fs.slice(0, 1), async function (file) { var f = await prepare(file, 2000); z.open.click(); try { await intoLibrary(f); await useIt(); } catch (x) { closeLibrary(); throw x; } });
   }, true);
+
+  /* ---------- 3. 清單：點標題就打開、刪除前先問、漏填時帶到那一格 ---------- */
+  var ITEM = '[class*="SortableListItem"]', ok = false;
+  var bar = function (item) { return item.querySelector('[class*="StyledListItemTopBar"]'); };
+  var isPhoto = function (item) { var l = item.querySelector('label'); return !!l && /^src-field/.test(l.htmlFor); };
+  function titleOf(item) {
+    var l = item.querySelector(':scope > [class*="NestedObjectLabel"]'), t = l ? l.innerText.trim() : '';
+    if (!t) { var a = [].filter.call(item.querySelectorAll('input:not([type=date]):not([type=file]),textarea'), function (i) { return i.value.trim(); }); t = a.length ? a[0].value.trim() : ''; }
+    return t.length > 40 ? t.slice(0, 40) + '…' : t;
+  }
+  function askRemove(item) {
+    if (isPhoto(item)) return !item.querySelector('img') || oc.call(window, '要把這張照片拿掉嗎？');
+    var t = titleOf(item), sub = [].filter.call(item.querySelectorAll(ITEM), function (x) { return !isPhoto(x); }).length;
+    if (!t || /^[\d-]+$/.test(t) && !item.querySelector('img')) return true; // 剛新增、還是空白的，直接刪
+    return oc.call(window, '要刪除「' + t + '」嗎？' + (sub ? '\n裡面的 ' + sub + ' 筆內容也會一起刪除。' : '') + '\n\n確定＝刪除（再按「發布」，網站上才會真的拿掉）\n取消＝不刪除');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (ok || !t.closest) return;
+    var b = t.closest('button'), item = t.closest(ITEM);
+    if (b && item) {
+      var del = bar(item) && bar(item).lastElementChild, off = /FileWidgetButtonRemove/.test(b.className) && isPhoto(item);
+      if (b !== del && !off) return;
+      // 清單裡的照片按「拿掉這張」時，整格一起拿掉，才不會留下空格害發布失敗
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (askRemove(item)) { ok = true; del.click(); ok = false; }
+      return;
+    }
+    if (b) return;
+    if (item && t.closest('[class*="NestedObjectLabel"]')) { bar(item).querySelector('button').click(); return; } // 點標題＝打開
+    var top = t.closest('[class*="TopBarContainer"]') || (t.querySelector && t.querySelector(':scope > [class*="TopBarContainer"]')); // 點「英／日／德文」的框＝打開
+    if (top && !top.querySelector('[class*="AddButton"]') && top.nextElementSibling && (t.closest('[class*="TopBarContainer"]') || !vis(top.nextElementSibling))) { var x = top.querySelector('button'); if (x) x.click(); }
+  }, true);
+
+  // 照片收起來時顯示縮圖，不用看檔名猜是哪一張
+  function thumbs() {
+    [].forEach.call(document.querySelectorAll(ITEM), function (item) {
+      var l = item.querySelector(':scope > [class*="NestedObjectLabel"]'); if (!l || !isPhoto(item)) return;
+      var im = item.querySelector('img'), u = im && im.src ? 'url("' + im.src + '")' : 'none';
+      if (l.dataset.wdThumb !== u) { l.dataset.wdThumb = u; l.style.setProperty('--wd-thumb', u); }
+    });
+  }
+  var due; new MutationObserver(function () { clearTimeout(due); due = setTimeout(thumbs, 150); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+
+  // 有必填欄位沒填：把收起來的那一則打開，捲到第一個紅字的地方
+  async function showMissing() {
+    await S(700);
+    var li = [].filter.call(document.querySelectorAll('[class*="ControlErrorsList"] li'), function (x) { return x.textContent.trim(); })[0]; if (!li) return;
+    for (var n = 0; n < 6 && !vis(li); n++) {
+      for (var a = li, hid = null; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).display === 'none') hid = a;
+      var o = hid && hid.parentElement.querySelector(':scope > [class*="TopBar"] button'); if (!o) return;
+      o.click(); await S(250);
+    }
+    var box = li.closest('[class*="-ControlContainer "]') || li; box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    var f = box.querySelector('input:not([type=file]),textarea'); if (f) f.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('[role=menuitem]'); if (m && /^(確定發布到網站|發布，)/.test(m.innerText.trim())) showMissing(); }, true);
 })();
